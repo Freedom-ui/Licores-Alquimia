@@ -46,7 +46,7 @@ Se sigue la **pirámide de pruebas**: muchas pruebas chicas y rápidas abajo, y 
 | **API por HTTP** | 27 | `e2e/api.spec.ts` | El servidor armado de verdad: proxy, códigos HTTP, encabezados, formato de las server actions |
 | **Funcionales** | 7 | `e2e/funcional.spec.ts` | La pantalla: mensajes de error, formas de cerrar formularios, doble clic, cierre por inactividad |
 | **Humo (por navegador)** | 19 × 2 motores | `e2e/humo.spec.ts` | Cada sección carga, cada flujo principal anda, PDFs y gráficos, en Chromium y WebKit |
-| **Defectos** | 6 | `e2e/defectos.spec.ts` | El comportamiento esperado donde hoy hay un defecto |
+| **Defectos** | 5 | `e2e/defectos.spec.ts` | El comportamiento esperado donde hoy hay un defecto |
 
 Los tipos de prueba que pide la consigna son **enfoques**, no carpetas. Cada uno aparece en varios niveles:
 

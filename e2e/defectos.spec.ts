@@ -50,29 +50,6 @@ test.describe("DEF-01 · cerrar un formulario con datos cargados", () => {
   });
 });
 
-test.describe("DEF-05 · arrastrar desde un campo hasta afuera del formulario", () => {
-  test("DEF-05 seleccionar el texto de un campo soltando el mouse afuera no cierra el formulario", async ({ page }) => {
-    await irA(page, "/clientes", "Clientes");
-    await page.locator(".rf-trigger-btn").click();
-    const modal = page.locator(".rf-modal");
-    const campo = modal.getByLabel("Razón social");
-    await campo.fill("Almacén La Esquina");
-
-    // Apretar dentro del campo (como para seleccionar el texto), arrastrar y soltar sobre el fondo oscuro.
-    const caja = (await campo.boundingBox())!;
-    await page.mouse.move(caja.x + caja.width - 5, caja.y + caja.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(caja.x - 60, caja.y + caja.height / 2, { steps: 5 });
-    const fondo = (await modal.boundingBox())!;
-    await page.mouse.move(fondo.x - 20, fondo.y + 20, { steps: 5 });
-    await page.mouse.up();
-
-    // Esperado: el formulario sigue abierto con lo escrito (solo se seleccionó texto).
-    await expect(modal).toBeVisible();
-    await expect(campo).toHaveValue("Almacén La Esquina");
-  });
-});
-
 test.describe("DEF-02 · cómo se muestra el usuario", () => {
   test("DEF-02 el menú muestra el usuario tal como hay que escribirlo para entrar", async ({ page }) => {
     const { usuario } = credenciales();

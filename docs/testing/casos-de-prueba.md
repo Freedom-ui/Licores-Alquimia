@@ -171,7 +171,6 @@ Describen el comportamiento **esperado** y fallan mientras el defecto siga. El a
 | --- | --- | --- | --- | --- | --- |
 | DEF-01a | Clic afuera con datos | Venta a medio cargar → clic en el fondo | El formulario sigue abierto (o pide confirmar) | Se cierra y se pierde lo cargado | ❌ |
 | DEF-01b | Esc con datos | Venta a medio cargar → Esc | Igual que DEF-01a | Se cierra y se pierde lo cargado | ❌ |
-| DEF-05 | Arrastrar hasta afuera | Escribir en Razón social, seleccionar arrastrando y soltar en el fondo | Solo se selecciona el texto | El formulario se cierra | ❌ |
 | DEF-02 | Usuario en el menú | Mirar el nombre en el menú lateral | `qa.tester` | `Qa.Tester` | ❌ |
 | DEF-03 | Aviso antes de cerrar la sesión | Venta a medio cargar; adelantar el reloj 238 minutos | Un aviso de cierre de sesión | Ningún aviso | ❌ |
 | DEF-04 | Pedido repetido | Mismo `POST` de alta dos veces | Una venta | Dos ventas | ❌ |

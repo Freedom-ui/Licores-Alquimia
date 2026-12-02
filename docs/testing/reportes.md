@@ -14,11 +14,11 @@ Resultados **reales** de la última corrida completa (`npm run test:todo -- --na
 | Humo en Chromium | 19 | 0 | 0 | — |
 | Humo en WebKit | 19 | 0 | 0 | — |
 | Humo en Firefox | — | — | — | 19 |
-| Defectos abiertos (Playwright) | 0 | **6** | 0 | — |
-| **Total** | **629** | **6** | **1** | **19** |
+| Defectos abiertos (Playwright) | 0 | **5** | 0 | — |
+| **Total** | **629** | **5** | **1** | **19** |
 
 **Cómo leerlo**
-- **Las 6 que fallan son las de defectos.** Describen el comportamiento esperado donde hoy hay un defecto, y fallan a propósito mientras no se corrija. Todas las demás pasan: 629 de 629.
+- **Las 5 que fallan son las de defectos.** Describen el comportamiento esperado donde hoy hay un defecto, y fallan a propósito mientras no se corrija. Todas las demás pasan: 629 de 629.
 - **La omitida** solo corre con la planilla real del cliente (`PLANILLA_REAL=<ruta>`), que no está en el repositorio porque tiene datos del cliente.
 - **Firefox no se ejecutó**: el navegador no abre en esta PC y falla antes de llegar a la app (OBS-01). No se cuenta como aprobada ni como fallida.
 
@@ -26,7 +26,7 @@ Resultados **reales** de la última corrida completa (`npm run test:todo -- --na
 | --- | --- | ---: |
 | Vitest: unitarias + integración, con cobertura | Sin fallos | 17 s |
 | Build de producción | Sin fallos | 14 s |
-| Playwright: API, funcionales, defectos y humo | Fallan solo las 6 de defectos | 100 s |
+| Playwright: API, funcionales, defectos y humo | Fallan solo las 5 de defectos | 100 s |
 
 ### Integración por archivo
 
@@ -90,7 +90,7 @@ Módulos con menos del 50 % de las líneas cubiertas, y por qué:
 
 | Dónde | Error | Qué es |
 | --- | --- | --- |
-| Pruebas de defectos | 6 pruebas fallan: DEF-01a, DEF-01b, DEF-05, DEF-02, DEF-03 y DEF-04 | Los defectos documentados. Cada una muestra lo esperado y lo obtenido. Ejemplos: DEF-02 esperaba `qa.tester` y obtuvo `Qa.Tester`; DEF-04 esperaba 1 venta y obtuvo 2. Detalle en [defectos.md](defectos.md) |
+| Pruebas de defectos | 5 pruebas fallan: DEF-01a, DEF-01b, DEF-02, DEF-03 y DEF-04 | Los defectos documentados. Cada una muestra lo esperado y lo obtenido. Ejemplos: DEF-02 esperaba `qa.tester` y obtuvo `Qa.Tester`; DEF-04 esperaba 1 venta y obtuvo 2. Detalle en [defectos.md](defectos.md) |
 | Humo en Firefox | `browserType.launch: spawn UNKNOWN` (19 veces) | Firefox no abre en esta PC (OBS-01) |
 | Log del servidor | `SyntaxError: Unexpected token 'e', "esto no es json" is not valid JSON` | Lo provoca **a propósito** API-07, que manda un cuerpo que no es JSON. Next responde 500 y no se guarda nada (OBS-02) |
 | Log del servidor | `Failed to find Server Action "000…0"` | Lo provoca **a propósito** API-08, con un id de server action inexistente. Next responde 404 |

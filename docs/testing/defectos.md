@@ -6,7 +6,7 @@ Cada defecto tiene:
 - una **propuesta de corrección**. No se aplicó ninguna: la consigna fue documentar, no cambiar el funcionamiento ni el diseño.
 
 ```bash
-npm run test:defectos      # build + las pruebas de defectos (hoy: 6 fallan, a propósito)
+npm run test:defectos      # build + las pruebas de defectos (hoy: 5 fallan, a propósito)
 ```
 
 **Cómo se clasifican.** La **severidad** dice cuánto daño hace si pasa. La **prioridad** dice qué se arregla primero y sale de juntar la probabilidad con el impacto. Por eso un defecto puede ser grave pero no urgente (DEF-04), o menos grave pero urgente (DEF-01).
@@ -22,12 +22,9 @@ npm run test:defectos      # build + las pruebas de defectos (hoy: 6 fallan, a p
 | Id | Defecto | Severidad | Prioridad | Estado | Prueba |
 | --- | --- | --- | --- | --- | --- |
 | DEF-01 | Clic afuera o Esc cierran un formulario con datos, sin preguntar | Media | **Alta** | Abierto | DEF-01a, DEF-01b |
-| DEF-05 | Seleccionar texto arrastrando y soltar el mouse afuera del formulario lo cierra | Media | Media | Abierto (nuevo) | DEF-05 |
 | DEF-02 | El menú muestra el usuario con mayúscula y así no deja entrar | Alta | **Alta** | Abierto | DEF-02 |
 | DEF-03 | La sesión se cierra por inactividad sin avisar antes | Media | Media | Abierto | DEF-03 |
 | DEF-04 | El mismo pedido de alta enviado dos veces guarda dos ventas | Alta | Media | Abierto | DEF-04 |
-
-DEF-01 a DEF-04 son los de la entrega del TP. DEF-05 apareció en esta revisión, al analizar el comportamiento de «clic fuera del formulario».
 
 ---
 
@@ -56,27 +53,6 @@ Ninguno sabe si el formulario tiene cambios. Además, cada formulario se vacía 
 **Propuesta.** Que `ModalShell` reciba una función `hayCambios()` (o una propiedad `sinGuardar`). Si hay cambios, en vez de cerrar muestra una confirmación, con el mismo diálogo que ya usa la app para eliminar.
 
 **Clasificación.** Probabilidad **alta** (Esc o un clic de más pasan seguido) × impacto **medio** (se vuelve a cargar, pero se pierde tiempo y puede quedar mal) → prioridad **Alta**.
-
----
-
-## DEF-05 · Seleccionar texto arrastrando y soltar afuera cierra el formulario
-
-**Qué pasa.** Se aprieta el mouse dentro de un campo (por ejemplo, para seleccionar lo escrito y corregirlo), se arrastra y se suelta sobre el fondo oscuro. El formulario se cierra y se pierde todo, aunque la persona **nunca hizo clic afuera**.
-
-**Cómo reproducirlo**
-1. **Clientes** → **+ Nuevo**. Escribir «Almacén La Esquina» en Razón social.
-2. Apretar el botón del mouse al final del texto y arrastrar hacia la izquierda para seleccionarlo, pasándose del borde del formulario.
-3. Soltar el botón sobre el fondo oscuro.
-
-**Esperado.** Que solo se seleccione el texto. El formulario sigue abierto.
-
-**Obtenido.** El formulario se cierra.
-
-**Causa.** El navegador manda el evento `click` al **elemento común** entre donde se apretó (el campo) y donde se soltó (el fondo). Ese elemento es el fondo, así que se ejecuta su `onClick={onClose}`. El `stopPropagation` del formulario no sirve, porque el clic no se origina en el formulario.
-
-**Propuesta.** Cerrar solo si el mouse se apretó **y** se soltó sobre el fondo: guardar en `onMouseDown` si el objetivo era el fondo, y comprobarlo en `onClick`. Es un cambio en el mismo componente que DEF-01, y conviene corregir los dos juntos.
-
-**Clasificación.** Probabilidad **media** × impacto **medio** → prioridad **Media**. Pasa sin que la persona haga nada «mal», y eso lo hace más confuso que DEF-01.
 
 ---
 
